@@ -60,19 +60,60 @@ jobs:
           cp CNAME site/CNAME
           touch site/.nojekyll
 
-      - name: Commit snapshot only when dashboard changes
+      - name: Stamp last update only when dashboard content changes
         id: snapshot
         run: |
+          git show HEAD:site/index.html > /tmp/previous-index.html 2>/dev/null || true
+          python - <<'PY'
+          import os
+          import re
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          target = Path("site/index.html")
+          previous_path = Path("/tmp/previous-index.html")
+          candidate = target.read_text(encoding="utf-8")
+          previous = previous_path.read_text(encoding="utf-8") if previous_path.exists() else ""
+
+          footer_pattern = re.compile(
+              r'(<footer id="mirror-last-updated"[^>]*>).*?(</footer>)',
+              re.IGNORECASE | re.DOTALL
+          )
+
+          def normalise(html):
+              return footer_pattern.sub(
+                  r'\1Last updated: [publishing timestamp]\2',
+                  html
+              )
+
+          if previous and normalise(candidate) == normalise(previous):
+              target.write_text(previous, encoding="utf-8")
+              changed = False
+              print("Dashboard content is unchanged; preserving its previous update time.")
+          else:
+              timestamp = datetime.now(ZoneInfo("Asia/Kolkata")).strftime(
+                  "%d %B %Y, %I:%M %p IST"
+              )
+              candidate = candidate.replace(
+                  "Last updated: [publishing timestamp]",
+                  f"Last updated: {timestamp}"
+              )
+              target.write_text(candidate, encoding="utf-8")
+              changed = True
+              print(f"Dashboard content changed; stamped {timestamp}.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"changed={'true' if changed else 'false'}\n")
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/index.html
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Dashboard has not changed."
+            echo "No published HTML changes to commit."
           else
             git commit -m "Refresh Bullock Cart portal snapshot"
             git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Decide whether to publish
