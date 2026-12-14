@@ -83,6 +83,6 @@ jobs:
           path: site
 
       - name: Deploy to GitHub Pages
-        if: steps.snapshot.outputs.changed == 'true'
+        if: steps.snapshot.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         id: deployment
         uses: actions/deploy-pages@v4
