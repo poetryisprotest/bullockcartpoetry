@@ -184,6 +184,24 @@ async def build(url):
             })();"""
             soup.body.append(js)
 
+            updated = soup.new_tag("footer", id="mirror-last-updated")
+            updated.string = "Last updated: [publishing timestamp]"
+            soup.body.append(updated)
+            updated_style = soup.new_tag("style")
+            updated_style.string = """
+              #mirror-last-updated {
+                margin: 28px auto 18px;
+                padding: 12px 16px;
+                max-width: 760px;
+                text-align: center;
+                color: #77736b;
+                font: 11px/1.5 Arial, sans-serif;
+                letter-spacing: .02em;
+                border-top: 1px solid rgba(120, 115, 105, .22);
+              }
+            """
+            soup.head.append(updated_style)
+
             html = str(soup)
             if not re.match(r"\s*<!doctype", html, re.I):
                 html = "<!doctype html>\n" + html
