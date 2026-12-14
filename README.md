@@ -13,6 +13,11 @@ Bookings, attendance changes and other administration remain on the original App
 
 ## GitHub Pages setup
 
-In repository Settings → Pages, set Build and deployment → Source to **GitHub Actions**. The workflow then publishes the `site` directory and includes the custom domain from `CNAME`.
+In repository Settings → Pages:
+1. Set Build and deployment → Source to **GitHub Actions**.
+2. Set Custom domain to **www.bullockcartpoetry.com** and save.
+3. Enable Enforce HTTPS when GitHub makes it available.
+
+The custom domain must be set in repository settings. The `CNAME` files in this repository are retained as reference metadata; they do not configure a custom domain for a custom GitHub Actions publishing workflow.
 
 The source dashboard is captured on a schedule. GitHub may delay scheduled workflow starts, so ten minutes is approximate rather than an exact freshness guarantee.
