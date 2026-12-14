@@ -1,0 +1,83 @@
+name: Refresh and publish Bullock Cart portal
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/bullockcart_capture.py"
+      - "requirements.txt"
+      - ".github/workflows/publish.yml"
+      - "CNAME"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bullockcart-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install capture dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Capture Apps Script dashboard
+        run: python scripts/bullockcart_capture.py --out site/index.html
+
+      - name: Prepare GitHub Pages files
+        run: |
+          mkdir -p site
+          cp CNAME site/CNAME
+          touch site/.nojekyll
+
+      - name: Commit snapshot only when dashboard changes
+        id: snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/index.html
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Dashboard has not changed; keeping the current published version."
+          else
+            git commit -m "Refresh Bullock Cart portal snapshot"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload Pages artifact
+        if: steps.snapshot.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: steps.snapshot.outputs.changed == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
