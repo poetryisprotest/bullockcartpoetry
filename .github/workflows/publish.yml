@@ -21,12 +21,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      publish: ${{ steps.decision.outputs.publish }}
 
     steps:
       - name: Check out repository
@@ -69,20 +68,36 @@ jobs:
           git add site/index.html
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Dashboard has not changed; keeping the current published version."
+            echo "Dashboard has not changed."
           else
             git commit -m "Refresh Bullock Cart portal snapshot"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Decide whether to publish
+        id: decision
+        run: |
+          if [ "${{ steps.snapshot.outputs.changed }}" = "true" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload Pages artifact
-        if: steps.snapshot.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: steps.decision.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
-        if: steps.snapshot.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         id: deployment
         uses: actions/deploy-pages@v4
