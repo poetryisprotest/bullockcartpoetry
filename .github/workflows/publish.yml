@@ -10,6 +10,7 @@ on:
       - "requirements.txt"
       - ".github/workflows/publish.yml"
       - "CNAME"
+      - "site/**"
 
 permissions:
   contents: write
@@ -18,7 +19,7 @@ permissions:
 
 concurrency:
   group: bullockcart-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
