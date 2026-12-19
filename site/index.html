@@ -618,71 +618,187 @@
       }
 
        
-      .policy-card {
+      .karma-card {
         border-radius: 16px 10px 20px 12px;
       }
 
-      .policy-body {
-        padding: 18px 20px;
+      .karma-controls {
+        padding: 14px 20px;
+        background: var(--paper-cream);
+        border-bottom: 2px dashed var(--ink-black);
         display: flex;
-        flex-direction: column;
-        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
       }
 
-      .policy-callout {
-        padding: 12px 15px;
-        background: var(--poster-yellow);
-        border: 2px solid var(--ink-black);
-        border-radius: 10px 14px 8px 12px;
+      .karma-subtabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .karma-subtab {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        background: var(--off-white);
+        color: var(--ink-black);
+        border: 2.5px solid var(--ink-black);
+        border-radius: 10px 14px 9px 12px;
         box-shadow: 3px 3px 0 var(--ink-black);
-        font-size: 14px;
-        font-weight: 700;
-      }
-
-      .policy-callout-title {
-        display: block;
-        margin-bottom: 4px;
+        font-family: inherit;
         font-size: 13px;
         font-weight: 900;
+        letter-spacing: 0.4px;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
       }
 
-      .policy-list {
-        margin: 0;
-        padding-left: 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        font-size: 14px;
+      .karma-subtab:hover,
+      .karma-subtab:focus-visible {
+        transform: translate(1px, 1px);
+        box-shadow: 2px 2px 0 var(--ink-black);
+        outline: 2px solid var(--forest-green);
+        outline-offset: 2px;
       }
 
-      .policy-tactical-box {
-        padding: 14px 16px;
-        background: var(--paper-cream);
-        border: 2px dashed var(--ink-black);
-        border-left: 6px solid var(--tangerine);
-        border-radius: 8px 14px 10px 6px;
+      .karma-subtab.is-active[data-karma-tab="star"] {
+        background: var(--poster-yellow);
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--ink-black);
       }
 
-      .policy-tactical-box p {
-        margin: 0 0 8px;
-        font-weight: 700;
-        font-size: 14px;
+      .karma-subtab.is-active[data-karma-tab="poop"] {
+        background: var(--bubblegum-pink);
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--ink-black);
       }
 
-      .policy-tactical-box p:last-child {
-        margin: 10px 0 0;
-      }
-
-      .policy-disclaimer {
-        padding: 10px 14px;
-        background: rgba(233, 139, 154, 0.25);
-        border: 2px solid var(--ink-black);
-        border-radius: 10px;
+      .karma-updated {
         font-size: 12px;
-        font-weight: 600;
-        color: var(--ink-black);
+        font-weight: 700;
+        color: var(--forest-green);
+      }
+
+      .karma-panel[hidden] {
+        display: none;
+      }
+
+      .karma-list-header {
+        display: grid;
+        grid-template-columns: 62px 1fr auto auto;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 18px;
+        background: var(--warm-grey);
+        border-bottom: 2px solid var(--ink-black);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+      }
+
+      .karma-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .karma-row {
+        display: grid;
+        grid-template-columns: 62px 1fr auto auto;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 18px;
+        border-top: 1.5px dashed var(--warm-grey);
+        font-size: 15px;
+      }
+
+      .karma-row:first-child {
+        border-top: none;
+      }
+
+      .karma-row:nth-child(even) {
+        background: rgba(245, 232, 200, 0.32);
+      }
+
+      .karma-row.is-rank-1 {
+        background: rgba(242, 201, 76, 0.28);
+      }
+
+      .karma-row.is-rank-2 {
+        background: rgba(139, 166, 217, 0.2);
+      }
+
+      .karma-row.is-rank-3 {
+        background: rgba(233, 120, 66, 0.16);
+      }
+
+      .karma-rank {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        padding: 4px 8px;
+        background: var(--off-white);
+        border: 2px solid var(--ink-black);
+        border-radius: 9px 12px 8px 11px;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 15px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .karma-row.is-rank-1 .karma-rank {
+        background: var(--poster-yellow);
+        box-shadow: 2px 2px 0 var(--ink-black);
+      }
+
+      .karma-row.is-rank-2 .karma-rank {
+        background: #E2E5E9;
+        box-shadow: 2px 2px 0 var(--ink-black);
+      }
+
+      .karma-row.is-rank-3 .karma-rank {
+        background: #E8B184;
+        box-shadow: 2px 2px 0 var(--ink-black);
+      }
+
+      .karma-poet {
+        font-weight: 800;
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      .karma-score {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 58px;
+        padding: 4px 10px;
+        border: 1.5px solid var(--ink-black);
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .karma-score-star {
+        background: rgba(242, 201, 76, 0.42);
+      }
+
+      .karma-score-poop {
+        background: rgba(233, 139, 154, 0.38);
+      }
+
+      .karma-col-score {
+        min-width: 58px;
+        text-align: center;
       }
 
        
@@ -771,17 +887,102 @@
         .event-info-card,
         .header,
         .archive-index-card,
-        .policy-body,
+        .karma-controls,
         .about-body {
           padding: 14px 14px;
         }
         .timeline-section {
           padding: 12px 14px;
         }
+        .nav-bar {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .nav-tab {
+          width: 100%;
+          justify-content: center;
+          padding: 10px 8px;
+          font-size: 12px;
+          text-align: center;
+        }
         th,
         td {
           padding: 11px 12px;
           font-size: 14px;
+        }
+        .lineup-card .table-wrap {
+          overflow-x: visible;
+          padding: 12px;
+        }
+        .lineup-card table,
+        .lineup-card tbody {
+          display: block;
+          width: 100%;
+        }
+        .lineup-card thead {
+          display: none;
+        }
+        .lineup-card tbody {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .lineup-card tbody tr {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px 10px;
+          padding: 12px;
+          background: var(--off-white);
+          border: 2px solid var(--ink-black);
+          border-radius: 10px 14px 9px 12px;
+          box-shadow: 2px 2px 0 var(--ink-black);
+        }
+        .lineup-card tbody tr:nth-child(even) td {
+          background: transparent;
+        }
+        .lineup-card tbody tr.slot-open {
+          background: #B9E2C6;
+        }
+        .lineup-card tbody tr.slot-open td {
+          background: transparent;
+        }
+        .lineup-card tbody td {
+          display: block;
+          padding: 0;
+          border-top: none;
+          background: transparent;
+        }
+        .lineup-card tbody td.slot {
+          grid-column: 1 / -1;
+        }
+        .lineup-card tbody td.performer-name {
+          grid-column: 1 / -1;
+          font-size: 15px;
+          line-height: 1.35;
+        }
+        .lineup-card tbody td.lineup-stat {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+          padding: 6px 10px;
+          background: rgba(245, 232, 200, 0.55);
+          border: 1.5px solid var(--ink-black);
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 700;
+        }
+        .lineup-card tbody tr.slot-open td.lineup-stat {
+          background: rgba(255, 250, 237, 0.7);
+        }
+        .lineup-card tbody td.lineup-stat::before {
+          content: attr(data-label);
+          font-size: 11px;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          color: var(--forest-green);
         }
         .cta-btn {
           width: 100%;
@@ -793,6 +994,24 @@
         .archive-col + .archive-col {
           border-left: none;
           border-top: 2px dashed var(--warm-grey);
+        }
+        .karma-list-header,
+        .karma-row {
+          grid-template-columns: 48px 1fr auto auto;
+          gap: 8px;
+          padding: 11px 12px;
+          font-size: 14px;
+        }
+        .karma-rank {
+          min-width: 40px;
+          padding: 3px 6px;
+          font-size: 13px;
+        }
+        .karma-score,
+        .karma-col-score {
+          min-width: 48px;
+          padding: 3px 7px;
+          font-size: 12px;
         }
       }
     </style>
@@ -835,8 +1054,8 @@
           📚 Past Events Archive
           <span class="nav-count">2</span>
 </button>
-<button class="nav-tab" data-tab="policy" type="button">
-          📜 Star &amp; Poop Policy
+<button class="nav-tab" data-tab="karma" type="button">
+          🏆 The Karma Board
         </button>
 <button class="nav-tab" data-tab="about" type="button">
           📖 About
@@ -893,122 +1112,122 @@
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 1</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 2</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 3</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 4</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 5</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 6</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 7</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 8</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 9</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 10</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 11</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 12</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 13</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 14</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 15</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Waitlist 1</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Waitlist 2</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Waitlist 3</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Waitlist 4</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Waitlist 5</span></td>
 <td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
-<td>—</td>
-<td>—</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 </tbody>
 </table>
@@ -1237,47 +1456,213 @@
 </div>
 </div>
 </section>
-</div><div class="view-panel" hidden="" id="view-policy" zautoescz="">
-<section class="zine-card policy-card">
+</div><div class="view-panel" hidden="" id="view-karma" zautoescz="">
+<section class="zine-card karma-card">
 <div class="header">
 <div>
-<h2>THE STAR COUNT AND POOP INDEX POLICY!</h2>
-<p>A small update to the attendance policy!</p>
+<h2>THE KARMA BOARD</h2>
+<p>The Wall of Poetic Consequence</p>
 </div>
 <span class="event-id-sticker">⭐ &amp; 💩</span>
 </div>
-<div class="policy-body">
-<ul class="policy-list">
-<li>If you check the document, you'll notice that the black spot has been replaced with a poop emoji 💩.</li>
-<li>The poop emoji will remain next to your name as a permanent reminder of ghosting the open mic.</li>
-<li>And since I didn't perform either, I get one too. Fair is fair.</li>
-</ul>
-<div class="policy-callout">
-<span class="policy-callout-title">REGISTRATIONS FOR NEXT THURSDAY'S OPEN MIC ARE NOW OPEN!</span>
-              Join the WhatsApp group and DM Chandakant to book your slot.
-            </div>
-<div class="event-actions">
-<a class="cta-btn cta-btn-alt" href="https://chat.whatsapp.com/H6loSp511yx8mEmnh1Uii8" rel="noopener noreferrer" target="_blank">
-                💬 Join WhatsApp Group to Reserve a Slot
-              </a>
+<div class="karma-controls">
+<div aria-label="Karma Board Leagues" class="karma-subtabs" role="tablist">
+<button aria-selected="true" class="karma-subtab is-active" data-karma-tab="star" role="tab" type="button">
+                ⭐ Star League
+              </button>
+<button aria-selected="false" class="karma-subtab" data-karma-tab="poop" role="tab" type="button">
+                💩 Poop League
+              </button>
 </div>
-<ul class="policy-list">
-<li>⭐ Poets with stars get to CHOOSE their preferred performance slot. Your stars will get carried forward.</li>
-<li>Newcomers and poets without stars will be allocated slots on a first-come, first-served basis.</li>
-<li>If any slots remain unfilled, everyone below moves up one spot.</li>
-</ul>
-<div class="policy-tactical-box">
-<p>So here's the tactical move for starred poets:</p>
-<ol class="policy-list">
-<li>Book your preferred slot quickly.</li>
-<li>Call your friends and get them to book the remaining slots.</li>
-<li>Increase your chances of performing exactly when you want!</li>
+<span class="karma-updated">Last updated: 19 Dec 2026, 9:47 AM IST</span>
+</div>
+<div class="karma-panel" id="karma-panel-star" role="tabpanel">
+<div class="karma-list-header">
+<span>Rank</span>
+<span>Performer</span>
+<span class="karma-col-score">Stars</span>
+<span class="karma-col-score">Poops</span>
+</div>
+<ol class="karma-list">
+<li class="karma-row is-rank-1">
+<span class="karma-rank">🥇 #1</span>
+<span class="karma-poet">Sneha Bapat</span>
+<span class="karma-score karma-score-star">⭐ 2</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row is-rank-2">
+<span class="karma-rank">🥈 #2</span>
+<span class="karma-poet">Sonali Rasal</span>
+<span class="karma-score karma-score-star">⭐ 2</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row is-rank-3">
+<span class="karma-rank">🥉 #3</span>
+<span class="karma-poet">Anurag Divakar</span>
+<span class="karma-score karma-score-star">⭐ 2</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#4</span>
+<span class="karma-poet">Dishant M</span>
+<span class="karma-score karma-score-star">⭐ 2</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#5</span>
+<span class="karma-poet">Nidhi Loya</span>
+<span class="karma-score karma-score-star">⭐ 2</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#6</span>
+<span class="karma-poet">Udbhav Varma</span>
+<span class="karma-score karma-score-star">⭐ 2</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#7</span>
+<span class="karma-poet">Safeer Bhola</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#8</span>
+<span class="karma-poet">Chandrakant Redican</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#9</span>
+<span class="karma-poet">Preeta Bhuyan</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#10</span>
+<span class="karma-poet">Shabdvedhak Rutik Arvind Jadhav</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#11</span>
+<span class="karma-poet">Abhilash Mhaisne</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#12</span>
+<span class="karma-poet">Mundãksh</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#13</span>
+<span class="karma-poet">Jay Saxena</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#14</span>
+<span class="karma-poet">Shreeya Acharya</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#15</span>
+<span class="karma-poet">KC Vlaine</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#16</span>
+<span class="karma-poet">Vikrant Hatwalne</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#17</span>
+<span class="karma-poet">Priyam Redican</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#18</span>
+<span class="karma-poet">Akul Anandur</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#19</span>
+<span class="karma-poet">Dhruva Burande</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#20</span>
+<span class="karma-poet">Arijit Bardhan</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#21</span>
+<span class="karma-poet">Shradha Rawat</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#22</span>
+<span class="karma-poet">Arjun Solanke</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+</li>
 </ol>
-<p>A little strategy never hurts anyone. Happy booking! 😈</p>
 </div>
-<div class="policy-disclaimer">
-<strong>Disclaimer:</strong> This policy is subject to change in the future, it is fun, do not take it too seriously but rules will be enforced strictly, go with it, you will enjoy yourself.
-            </div>
+<div class="karma-panel" hidden="" id="karma-panel-poop" role="tabpanel">
+<div class="karma-list-header">
+<span>Rank</span>
+<span>Performer</span>
+<span class="karma-col-score">Poops</span>
+<span class="karma-col-score">Stars</span>
+</div>
+<ol class="karma-list">
+<li class="karma-row">
+<span class="karma-rank">#1</span>
+<span class="karma-poet">Ilina Sinha</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+<span class="karma-score karma-score-star">⭐ 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#2</span>
+<span class="karma-poet">Shailendra Pathak</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+<span class="karma-score karma-score-star">⭐ 0</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#3</span>
+<span class="karma-poet">Arjun Solanke</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#4</span>
+<span class="karma-poet">Dhruva Burande</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#5</span>
+<span class="karma-poet">Chandrakant Redican</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+</li>
+<li class="karma-row">
+<span class="karma-rank">#6</span>
+<span class="karma-poet">Safeer Bhola</span>
+<span class="karma-score karma-score-poop">💩 1</span>
+<span class="karma-score karma-score-star">⭐ 1</span>
+</li>
+</ol>
 </div>
 </section>
 </div><div class="view-panel" hidden="" id="view-about" zautoescz="">
@@ -1346,4 +1731,4 @@
                 target.scrollIntoView({behavior: 'smooth', block: 'start'});
               });
               show('live');
-            })();</script><footer id="mirror-last-updated">Last updated: 18 December 2026, 10:10 AM IST</footer></body></html>
+            })();</script><footer id="mirror-last-updated">Last updated: 19 December 2026, 09:47 AM IST</footer></body></html>
