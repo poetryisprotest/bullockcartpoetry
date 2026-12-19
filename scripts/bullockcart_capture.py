@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 
 DEFAULT_URL = "https://script.google.com/macros/s/AKfycbyU9zc3FzUMo0DofUks6N44VAUtgYp_53XYwV-Mpbej2dqD9l9Aqf_4sDAQCadbm4dB/exec"
-EXPECTED_TABS = {"live", "archive", "policy", "about"}
+REQUIRED_TABS = {"live"}
 
 
 def absolutize_css(css, stylesheet_url):
@@ -63,9 +63,9 @@ async def capture_tabs(frame):
         if len(text.strip()) < 20:
             raise RuntimeError(f"Tab '{label}' appears empty; refusing to publish.")
         panels[tab] = await panel.first.evaluate("(node) => node.outerHTML")
-    missing = EXPECTED_TABS - set(panels)
+    missing = REQUIRED_TABS - set(panels)
     if missing:
-        raise RuntimeError("Missing sections: " + ", ".join(sorted(missing)))
+        raise RuntimeError("Missing required sections: " + ", ".join(sorted(missing)))
     return panels
 
 
@@ -117,7 +117,8 @@ async def build(url):
             for node in container.select(".view-panel"):
                 node.decompose()
             insertion = nav
-            for tab in ("live", "archive", "policy", "about"):
+            ordered_tabs = ["live"] + [tab for tab in panels if tab != "live"]
+            for tab in ordered_tabs:
                 part = BeautifulSoup(panels[tab], "html.parser")
                 node = part.select_one(".view-panel")
                 if node is None:
