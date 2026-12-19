@@ -173,6 +173,25 @@ async def build(url):
                 buttons.forEach(b => b.classList.toggle('is-active', b.dataset.tab === tab));
               }
               buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+
+              // Restore the Karma Board's own Star/Poop league switcher.
+              const karmaButtons = [...document.querySelectorAll('.karma-subtab[data-karma-tab]')];
+              const karmaPanels = [...document.querySelectorAll('.karma-panel[id^="karma-panel-"]')];
+              function showKarma(league) {
+                karmaPanels.forEach(panel => {
+                  panel.hidden = panel.id !== 'karma-panel-' + league;
+                });
+                karmaButtons.forEach(button => {
+                  const active = button.dataset.karmaTab === league;
+                  button.classList.toggle('is-active', active);
+                  button.setAttribute('aria-selected', String(active));
+                });
+              }
+              karmaButtons.forEach(button => {
+                button.addEventListener('click', () => showKarma(button.dataset.karmaTab));
+              });
+              if (karmaButtons.length && karmaPanels.length) showKarma('star');
+
               document.addEventListener('click', event => {
                 const trigger = event.target.closest('[data-scroll-target]');
                 if (!trigger) return;
