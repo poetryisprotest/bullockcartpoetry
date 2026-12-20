@@ -313,6 +313,67 @@
       }
 
        
+      .event-switcher-card {
+        padding: 14px 18px;
+        border-radius: 12px 18px 14px 10px;
+        background: var(--paper-cream);
+      }
+
+      .event-switcher-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      .event-switcher-label {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--forest-green);
+      }
+
+      .event-switcher-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .event-switcher-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        background: var(--off-white);
+        color: var(--ink-black);
+        border: 2.5px solid var(--ink-black);
+        border-radius: 10px 14px 9px 12px;
+        box-shadow: 3px 3px 0 var(--ink-black);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+      }
+
+      .event-switcher-btn:hover,
+      .event-switcher-btn:focus-visible {
+        transform: translate(1px, 1px);
+        box-shadow: 2px 2px 0 var(--ink-black);
+        outline: 2px solid var(--forest-green);
+        outline-offset: 2px;
+      }
+
+      .event-switcher-btn.is-active {
+        background: var(--poster-yellow);
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--ink-black);
+      }
+
+       
       .lineup-card {
         border-radius: 14px 20px 16px 10px;
       }
@@ -1021,7 +1082,8 @@
         .about-body {
           padding: 14px 14px;
         }
-        .timeline-section {
+        .timeline-section,
+        .event-switcher-card {
           padding: 12px 14px;
         }
         .nav-bar {
@@ -1201,7 +1263,7 @@
 </nav><div class="view-panel" id="view-live" zautoescz="">
 <section class="zine-card event-info-card">
 <p class="event-meta">
-<strong>📅 Date &amp; Time:</strong> Thu, 24 Dec 2026 · 9:00 PM – 10:30 PM IST<br/>
+<strong>📅 Date &amp; Time:</strong> <span id="live-event-date">Thu, 24 Dec 2026</span> · 9:00 PM – 10:30 PM IST<br/>
 <strong>🎙️ Platform:</strong> Online Video Call
           </p>
 <div class="event-actions">
@@ -1228,7 +1290,21 @@
 <li class="timeline-item"><strong>10:30 PM – Closing:</strong> Wrap-up, final applause, and call closed</li>
 </ul>
 </section>
-<section class="zine-card lineup-card">
+<div class="zine-card event-switcher-card">
+<div class="event-switcher-header">
+<span class="event-switcher-label">📅 Select Open Event</span>
+<span class="timeline-note">2 Events Open</span>
+</div>
+<div aria-label="Open events" class="event-switcher-tabs" role="tablist">
+<button aria-selected="true" class="event-switcher-btn is-active" data-event-date="Thu, 24 Dec 2026" data-event-index="0" role="tab" type="button">
+                    Thu, 24 Dec 2026 (BCP-003)
+                  </button>
+<button aria-selected="false" class="event-switcher-btn" data-event-date="Wed, 30 Dec 2026" data-event-index="1" role="tab" type="button">
+                    Wed, 30 Dec 2026 (BCP-004)
+                  </button>
+</div>
+</div>
+<section class="zine-card lineup-card" data-live-event-index="0" zautoescz="">
 <div class="header">
 <div>
 <h1>Lineup Thursday Open Mic #3 – Thu, 24 Dec 2026</h1>
@@ -1282,6 +1358,149 @@
 <td class="performer-name">Chandrakant Redican</td>
 <td class="lineup-stat" data-label="Star Power">⭐</td>
 <td class="lineup-stat" data-label="Poop Factor">💩</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 7</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 8</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 9</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 10</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 11</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 12</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 13</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 14</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 15</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 1</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 2</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 3</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 4</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Waitlist 5</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎟️🌟😄</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="zine-card lineup-card" data-live-event-index="1" zautoescz="">
+<div class="header">
+<div>
+<h1>Lineup Thursday Open Mic #4 – Wed, 30 Dec 2026</h1>
+<p>All 15 performer slots &amp; first 5 waitlist spots shown below — grab any open spot!</p>
+</div>
+<span class="event-id-sticker">BCP-004</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Performer</th>
+<th>Star Power</th>
+<th>Poop Factor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 1</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 2</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 3</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 4</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 5</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
+</tr>
+<tr class="slot-open">
+<td class="slot"><span class="slot-badge">Performer 6</span></td>
+<td class="performer-name">Not taken- grab this spot now!! 🎤✨🔥</td>
+<td class="lineup-stat" data-label="Star Power">—</td>
+<td class="lineup-stat" data-label="Poop Factor">—</td>
 </tr>
 <tr class="slot-open">
 <td class="slot"><span class="slot-badge">Performer 7</span></td>
@@ -1612,7 +1831,7 @@
                 💩 Poop League
               </button>
 </div>
-<span class="karma-updated">Last updated: 20 Dec 2026, 11:13 PM IST</span>
+<span class="karma-updated">Last updated: 21 Dec 2026, 2:18 AM IST</span>
 </div>
 <div class="karma-panel" id="karma-panel-star" role="tabpanel">
 <div class="karma-list-header">
@@ -1979,4 +2198,4 @@
                 target.scrollIntoView({behavior: 'smooth', block: 'start'});
               });
               show('live');
-            })();</script><footer id="mirror-last-updated">Last updated: 20 December 2026, 11:13 PM IST</footer></body></html>
+            })();</script><footer id="mirror-last-updated">Last updated: 21 December 2026, 02:18 AM IST</footer></body></html>
