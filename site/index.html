@@ -842,6 +842,10 @@
         background: var(--denim-blue);
       }
 
+      .about-section-heading.accent-tangerine {
+        background: var(--tangerine);
+      }
+
       .about-copy {
         margin: 0;
         font-size: 14px;
@@ -858,6 +862,99 @@
         font-size: 14px;
         font-weight: 600;
         color: var(--ink-black);
+      }
+
+      .founders-subtitle {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--forest-green);
+      }
+
+      .founders-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        align-items: start;
+        margin-top: 4px;
+      }
+
+      .founder-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+        background: var(--paper-cream);
+        border: 2px solid var(--ink-black);
+        border-radius: 12px 16px 10px 14px;
+        box-shadow: 3px 3px 0 var(--ink-black);
+      }
+
+      .founder-photo-wrap {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        border: 2px solid var(--ink-black);
+        border-radius: 10px 14px 9px 12px;
+        background: var(--off-white);
+      }
+
+      .founder-photo {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .founder-photo[hidden] {
+        display: none;
+      }
+
+      .founder-photo-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--warm-grey);
+        color: var(--forest-green);
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 36px;
+        font-weight: 900;
+        letter-spacing: 1px;
+      }
+
+      .founder-photo-fallback[hidden] {
+        display: none;
+      }
+
+      .founder-header {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .founder-name {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 1.2;
+        color: var(--ink-black);
+      }
+
+      .founder-role {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--forest-green);
+      }
+
+      .founder-bio {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
       }
 
       .about-contact-box {
@@ -1012,6 +1109,14 @@
           min-width: 48px;
           padding: 3px 7px;
           font-size: 12px;
+        }
+        .founders-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .founder-photo-wrap {
+          max-width: 240px;
+          margin: 0 auto;
         }
       }
     </style>
@@ -1474,7 +1579,7 @@
                 💩 Poop League
               </button>
 </div>
-<span class="karma-updated">Last updated: 20 Dec 2026, 6:31 PM IST</span>
+<span class="karma-updated">Last updated: 20 Dec 2026, 9:23 PM IST</span>
 </div>
 <div class="karma-panel" id="karma-panel-star" role="tabpanel">
 <div class="karma-list-header">
@@ -1690,6 +1795,40 @@
 <p class="about-copy">We believe in making poetry accessible, participatory and fun. Bullock Cart Poetry is about building connections beyond the performance — a community where people encourage one another, exchange ideas and keep creating.</p>
 <p class="about-copy">No gatekeeping. No competition for literary credentials. Just a bunch of people who believe poetry deserves a space in everyday life.</p>
 </div>
+<div class="about-section">
+<h3 class="about-section-heading accent-tangerine">🌾 THE PEOPLE BEHIND THE CART</h3>
+<p class="founders-subtitle">Meet the co-founders of Bullock Cart Poetry.</p>
+<div class="founders-grid">
+<article class="founder-card">
+<div class="founder-photo-wrap">
+<img alt="Chandrakant Redican, co-founder of Bullock Cart Poetry." class="founder-photo" loading="lazy" src="https://i.ibb.co/27sFwKkt/CHandu-DP.png"/>
+<div aria-hidden="true" class="founder-photo-fallback" hidden="">CR</div>
+</div>
+<div class="founder-header">
+<h4 class="founder-name">Chandrakant Redican</h4>
+<p class="founder-role">Poet, Storyteller &amp; Cultural Commentator</p>
+</div>
+<div class="founder-bio">
+<p class="about-copy">Chandrakant Redican is a poet, storyteller and cultural commentator. He has translated over 800 abhangs of Sant Tukaram, which he posts regularly on his Instagram page for his project '1000 Days of Tukaram'. The co-founder of one of the earliest poetry communities in Pune, 'Bullock Cart Poetry', he has spent over a decade building literary communities through poetry slams, open mics and public storytelling events.</p>
+<p class="about-copy">Chandrakant explores how classical literature and devotional poetry can help us understand contemporary life and imagine more just futures. His translations of Tukoba's poetry bring together the spiritual wisdom of Tukoba and contemporary concerns, highlighting sociopolitical realities spoken of centuries ago, and whose problems persist till this day.</p>
+</div>
+</article>
+<article class="founder-card">
+<div class="founder-photo-wrap">
+<img alt="Priyamwada Redican, co-founder of Bullock Cart Poetry." class="founder-photo" loading="lazy" src="https://i.ibb.co/PsFbVyNS/Priyam-039-s-Profile-Pic.jpg"/>
+<div aria-hidden="true" class="founder-photo-fallback" hidden="">PR</div>
+</div>
+<div class="founder-header">
+<h4 class="founder-name">Priyamwada Redican</h4>
+<p class="founder-role">Multimedia Artist &amp; Translator</p>
+</div>
+<div class="founder-bio">
+<p class="about-copy">Best known for her translations of Savitribai Phule's poetry collection 'Kaavya Phule', Priyam is a multimedia artist of Indian origin based in Rotterdam. Her practice explores Bhakti, caste, and migration. She co-founded 'Bullock Cart Poetry' in Pune, launched writing programs for tribal girls, and has collaborated on literary and educational initiatives across India and Western Europe.</p>
+<p class="about-copy">In Rotterdam, she designs creative programs for educators, hosts poetry events, and exhibits her multimedia work, which includes paintings, poems, ceramics, and spoken word performances. Her translations of feminist and anti-caste Marathi poets, including Savitribai Phule and Soyarabai, aim to amplify marginalized voices and bridge histories across continents.</p>
+</div>
+</article>
+</div>
+</div>
 <div class="about-contact-box">
 <h3 class="about-section-heading accent-blue">✉️ Get in Touch</h3>
 <p class="about-copy">Have a question, want to perform or simply want to be part of the community? We'd love to hear from you.</p>
@@ -1750,4 +1889,4 @@
                 target.scrollIntoView({behavior: 'smooth', block: 'start'});
               });
               show('live');
-            })();</script><footer id="mirror-last-updated">Last updated: 20 December 2026, 06:31 PM IST</footer></body></html>
+            })();</script><footer id="mirror-last-updated">Last updated: 20 December 2026, 09:23 PM IST</footer></body></html>
